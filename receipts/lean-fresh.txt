@@ -1,0 +1,6 @@
+Pinned Lean 4.30.0. Fresh directory contained only Schedule.lean and lean-toolchain.
+lean -DwarningAsError=true Schedule.lean exited 0.
+'SocialGolfer.six_rounds_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Literal list independently parsed and equal to all six rounds of object/schedule.json.
+Negative control in separate copy: changed round six to a copy of round one. Each round remains a partition. Lean rejected the pairwise compatibility proof.
+Schedule.lean SHA-256 b84e2099973fc448f2d198f1841c259ae0f453f5c71ca182be7b7f816710ca51

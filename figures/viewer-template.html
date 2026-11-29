@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare two social-golfer groups</title>
+<style>body{margin:3vh auto;padding:0 5vw;max-width:880px;color:#223e48;background:#fbfaf6;font:17px/1.55 system-ui}h1{font-size:clamp(24px,5vw,43px);line-height:1.12}fieldset{display:inline-block;border:1px solid #b3c4c3;border-radius:9px;margin:4px;padding:8px 14px}select{margin:0 6px;padding:4px}canvas{width:100%;background:#eef3ef;border-radius:15px;margin:16px 0}output{font-weight:650}input{vertical-align:middle}</style>
+<h1>Compare two social-golfer groups</h1><p>Each ring has nine players. Choose groups from different rounds to see which players they share. Group 1 contains a complete column. Groups 2–10 use shifts 0–8.</p>
+<form id="control"><fieldset><legend>Teal group</legend><label>Round<select id="ar"></select></label><label>Group<select id="ag"></select></label></fieldset><fieldset><legend>Orange group</legend><label>Round<select id="br"></select></label><label>Group<select id="bg"></select></label></fieldset><p><label>Rotate <input id="angle" type="range" min="-180" max="180" value="22"></label></p></form>
+<canvas width="860" height="325" aria-label="Ten rings of nine players and two selected groups"></canvas><p><output id="shared" aria-live="polite"></output></p><p id="lists"></p>
+<script>
+const schedule=__SCHEDULE__, q=id=>document.getElementById(id), cv=document.querySelector("canvas"), ctx=cv.getContext("2d");
+for(const [id,n,start] of [["ar",6,1],["ag",10,2],["br",6,2],["bg",10,3]]){
+ const el=q(id);for(let i=1;i<=n;i++)el.add(new Option(String(i),String(i)));el.value=start;
+}
+function update(){
+ const a=Number(q("ar").value),b=Number(q("br").value);if(a===b)q("br").value=a%6+1;
+ for(const opt of q("br").options)opt.disabled=Number(opt.value)===a;
+ const left=schedule[a-1][Number(q("ag").value)-1],right=schedule[Number(q("br").value)-1][Number(q("bg").value)-1];
+ const common=left.filter(p=>right.includes(p)),yaw=Number(q("angle").value)*Math.PI/180;
+ const points=Array.from({length:90},(_,p)=>{const c=Math.floor(p/9),a=yaw+2*Math.PI*(p%9)/9;return [50+83*c+23*Math.cos(a),154-3*c+87*Math.sin(a),Math.cos(a)]});
+ const line=(ids,color,w)=>{ctx.beginPath();ids.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...points[p].slice(0,2)));ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()};
+ ctx.clearRect(0,0,cv.width,cv.height);ctx.font="16px system-ui";ctx.fillStyle="#273b46";ctx.textAlign="center";
+ for(let c=0;c<10;c++){const ring=Array.from({length:9},(_,i)=>9*c+i);line([...ring,ring[0]],"#c6d3cf",1);ctx.fillText(c,50+83*c,275)}
+ line(left,"#087e86",3);line(right,"#c56224",3);
+ points.map((v,i)=>i).sort((i,j)=>points[i][2]-points[j][2]).forEach(p=>{const k=Number(left.includes(p))+2*Number(right.includes(p));ctx.beginPath();ctx.arc(points[p][0],points[p][1],[3,6,6,9][k],0,2*Math.PI);ctx.fillStyle=["#cbd5d5","#087e86","#c56224","#343a80"][k];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1;ctx.stroke()});
+ q("shared").textContent=common.length?"One shared player: "+common[0]:"These groups are disjoint.";
+ q("lists").textContent="Teal: "+left.join(", ")+". Orange: "+right.join(", ")+".";
+}
+q("control").addEventListener("input",update);update();
+</script></html>

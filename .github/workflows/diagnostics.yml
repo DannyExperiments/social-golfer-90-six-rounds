@@ -1,0 +1,18 @@
+name: Exact schedule replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -IB verification/independent.py object/schedule.json --offsets object/offsets.txt > actual.txt
+      - run: diff -u receipts/intersections.txt actual.txt
+      - run: python3 -IB verification/pairs.py object/schedule.json 90 9 6 > actual.txt
+      - run: diff -u receipts/pairs.txt actual.txt
+      - run: python3 -IB verification/director_check.py object/schedule.json > actual.txt
+      - run: diff -u receipts/director.txt actual.txt
+      - run: python3 -IB verification/printed_schedule.py

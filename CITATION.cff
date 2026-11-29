@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please use this citation metadata for the manuscript."
+title: "Six rounds for ninety social golfers in ten groups of nine"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/social-golfer-90-six-rounds"
+keywords:
+  - social golfer problem
+  - combinatorial designs
+  - resolvable packings
+  - cyclic construction
+  - Lean
+doi: "10.5281/zenodo.24642243"
+date-released: 2026-11-29

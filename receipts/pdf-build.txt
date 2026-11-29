@@ -1,0 +1,3 @@
+Tectonic 0.17 with the cached TeX resources, SOURCE_DATE_EPOCH=1795910400. Fresh builds yielded identical three-page A4 PDFs. No overfull boxes or unresolved references.
+Independently extracted all 540 player entries from the typeset PDF; all agree with the JSON.
+PDF SHA-256: 8a32ad1d627597513564509a4dfda89f9e22c3e822bc7dcbcc351118c953e1c7

@@ -1,0 +1,2 @@
+4005 player pairs: 1845 never meet and 2160 meet once.
+All 90 players have exactly 48 distinct partners. PASS

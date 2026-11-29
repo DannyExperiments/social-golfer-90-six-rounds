@@ -1,0 +1,3 @@
+# Contents
+
+The paper directory contains the typeset manuscript, TeX and bibliography. The proof directory explains the construction and intersection argument. The object directory holds the literal schedule and cyclic offsets (an initial zero denotes addition modulo nine). The verification directory holds the replay programs. The formalization directory contains the kernel-checked theorem. Figures holds the 3D guide, standalone viewer and renderer. Audits records mathematical and literature checks. Receipts contains replay results. The [checksum ledger](SHA256SUMS.txt) covers every tracked file except itself.

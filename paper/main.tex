@@ -1,0 +1,91 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title[Six rounds for ninety social golfers]{Six rounds for ninety social golfers in ten groups of nine}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+We construct six rounds of the social golfer problem on ninety players, partitioned in each round into ten groups of nine. No pair of players meets twice. The construction uses cyclic shifts of six offset rows and improves the five-round lower bound listed by Miller, Valkov and Abel. We give the offsets, an intersection certificate and the complete schedule. An independent Lean proof checks the six-round existence assertion.
+\end{abstract}
+\maketitle
+\section{Construction}
+Let $W(g,k)$ be the maximum number of rounds on $gk$ players when each round partitions them into $g$ groups of size $k$ and each pair belongs to at most one common group over the entire schedule. Miller, Valkov and Abel list five rounds for $(g,k)=(10,9)$ in Table~5 \cite{mva}. The September atlas \cite{atlas} records the same lower bound.
+\begin{theorem}$6\le W(10,9)\le 11$.\end{theorem}
+\begin{proof}
+Number the players $9j+x$, with $j=0,\ldots,9$ the column and $x=0,\ldots,8$ the position within it. Each row below specifies one round. Its dash selects all nine players in that column for one group. To make each of the other nine groups, choose $t\in\{0,\ldots,8\}$ and take one player from every remaining column $j$, at position $(a_j+t)\bmod 9$, where $a_j$ is the entry in the row.
+\begin{center}\small\renewcommand{\arraystretch}{1.04}\begin{tabular}{r|rrrrrrrrrr}\toprule
+Round $\backslash$ column &0&1&2&3&4&5&6&7&8&9\\\midrule
+1 & -- & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+2 & 0 & -- & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+3 & 5 & 0 & -- & 1 & 5 & 2 & 8 & 6 & 4 & 3 \\
+4 & 2 & 0 & 7 & -- & 8 & 4 & 6 & 1 & 5 & 2 \\
+5 & 1 & 0 & 8 & 4 & 6 & -- & 1 & 3 & 2 & 7 \\
+6 & 3 & 0 & 3 & 2 & 7 & 1 & 4 & -- & 8 & 6 \\
+\bottomrule\end{tabular}\end{center}
+
+\smallskip
+Translation by $t$ runs through all nine positions in each included column. Together with the complete dashed column, the ten groups therefore partition the players.
+
+Take distinct rows $a,b$. Their dashes lie in different columns. If two translated groups share a player in column $j$, then $a_j+t=b_j+u\pmod 9$. Hence each shared column must give the same difference $a_j-b_j=u-t\pmod 9$. For each of the fifteen row pairs, the eight differences on the common columns are distinct. As a check, for $a$ running from round 1 to round 5 and $b$ running through the later rounds in order, the single missing residues are
+\[
+(0,2,6,4,4),\quad(8,1,0,4),\quad(4,1,3),\quad(6,7),\quad(4).
+\]
+Two full-column groups from different rounds are disjoint. A translated group contains at most one member of any column. Thus groups from different rounds share at most one player, which proves the claim.
+
+Six rounds use $6\cdot10\binom{9}{2}=2160$ distinct pairs. Each player has 89 possible partners and meets eight per round, so at most $\lfloor89/8\rfloor=11$ rounds are possible. The verified interval is $6\le W(10,9)\le11$.
+
+\end{proof}
+\newpage
+\section{The ninety-player schedule}
+Each line is one group. Players keep the same number, 0 through 89, in every round.
+\begin{center}\small\begin{tabular}{@{}l@{\hspace{14mm}}l@{}}
+\addlinespace[8pt]\multicolumn{1}{l}{\bfseries Round 1} & \multicolumn{1}{l}{\bfseries Round 2}\\[4pt]
+\texttt{00 01 02 03 04 05 06 07 08} & \texttt{09 10 11 12 13 14 15 16 17}\\[1pt]
+\texttt{09 18 27 36 45 54 63 72 81} & \texttt{00 19 29 39 49 59 69 79 89}\\[1pt]
+\texttt{10 19 28 37 46 55 64 73 82} & \texttt{01 20 30 40 50 60 70 80 81}\\[1pt]
+\texttt{11 20 29 38 47 56 65 74 83} & \texttt{02 21 31 41 51 61 71 72 82}\\[1pt]
+\texttt{12 21 30 39 48 57 66 75 84} & \texttt{03 22 32 42 52 62 63 73 83}\\[1pt]
+\texttt{13 22 31 40 49 58 67 76 85} & \texttt{04 23 33 43 53 54 64 74 84}\\[1pt]
+\texttt{14 23 32 41 50 59 68 77 86} & \texttt{05 24 34 44 45 55 65 75 85}\\[1pt]
+\texttt{15 24 33 42 51 60 69 78 87} & \texttt{06 25 35 36 46 56 66 76 86}\\[1pt]
+\texttt{16 25 34 43 52 61 70 79 88} & \texttt{07 26 27 37 47 57 67 77 87}\\[1pt]
+\texttt{17 26 35 44 53 62 71 80 89} & \texttt{08 18 28 38 48 58 68 78 88}\\[1pt]
+\addlinespace[8pt]\multicolumn{1}{l}{\bfseries Round 3} & \multicolumn{1}{l}{\bfseries Round 4}\\[4pt]
+\texttt{18 19 20 21 22 23 24 25 26} & \texttt{27 28 29 30 31 32 33 34 35}\\[1pt]
+\texttt{05 09 28 41 47 62 69 76 84} & \texttt{02 09 25 44 49 60 64 77 83}\\[1pt]
+\texttt{06 10 29 42 48 54 70 77 85} & \texttt{03 10 26 36 50 61 65 78 84}\\[1pt]
+\texttt{07 11 30 43 49 55 71 78 86} & \texttt{04 11 18 37 51 62 66 79 85}\\[1pt]
+\texttt{08 12 31 44 50 56 63 79 87} & \texttt{05 12 19 38 52 54 67 80 86}\\[1pt]
+\texttt{00 13 32 36 51 57 64 80 88} & \texttt{06 13 20 39 53 55 68 72 87}\\[1pt]
+\texttt{01 14 33 37 52 58 65 72 89} & \texttt{07 14 21 40 45 56 69 73 88}\\[1pt]
+\texttt{02 15 34 38 53 59 66 73 81} & \texttt{08 15 22 41 46 57 70 74 89}\\[1pt]
+\texttt{03 16 35 39 45 60 67 74 82} & \texttt{00 16 23 42 47 58 71 75 81}\\[1pt]
+\texttt{04 17 27 40 46 61 68 75 83} & \texttt{01 17 24 43 48 59 63 76 82}\\[1pt]
+\addlinespace[8pt]\multicolumn{1}{l}{\bfseries Round 5} & \multicolumn{1}{l}{\bfseries Round 6}\\[4pt]
+\texttt{45 46 47 48 49 50 51 52 53} & \texttt{63 64 65 66 67 68 69 70 71}\\[1pt]
+\texttt{01 09 26 31 42 55 66 74 88} & \texttt{03 09 21 29 43 46 58 80 87}\\[1pt]
+\texttt{02 10 18 32 43 56 67 75 89} & \texttt{04 10 22 30 44 47 59 72 88}\\[1pt]
+\texttt{03 11 19 33 44 57 68 76 81} & \texttt{05 11 23 31 36 48 60 73 89}\\[1pt]
+\texttt{04 12 20 34 36 58 69 77 82} & \texttt{06 12 24 32 37 49 61 74 81}\\[1pt]
+\texttt{05 13 21 35 37 59 70 78 83} & \texttt{07 13 25 33 38 50 62 75 82}\\[1pt]
+\texttt{06 14 22 27 38 60 71 79 84} & \texttt{08 14 26 34 39 51 54 76 83}\\[1pt]
+\texttt{07 15 23 28 39 61 63 80 85} & \texttt{00 15 18 35 40 52 55 77 84}\\[1pt]
+\texttt{08 16 24 29 40 62 64 72 86} & \texttt{01 16 19 27 41 53 56 78 85}\\[1pt]
+\texttt{00 17 25 30 41 54 65 73 87} & \texttt{02 17 20 28 42 45 57 79 86}\\[1pt]
+\end{tabular}\end{center}
+\newpage
+\section{Verification and scope}
+A direct enumeration over all $\binom{90}{2}=4005$ pairs gives 2160 pairs meeting once and 1845 never meeting. Every player meets 48 distinct partners. For a worked example, the shift-zero group in the first round and the shift-one group in the second both contain player 81. Their defining offsets have the required difference in column nine alone. We also verified that the sixty printed groups and the JSON agree entry by entry.
+
+The formal proof encodes the ninety player identifiers as natural numbers. It verifies that the flattened list in each round is a permutation of $0,\ldots,89$, that all group counts and sizes are correct, and that each group intersects all groups of every later round in at most one player. The Lean kernel checks the resulting existence theorem for the explicit schedule.
+
+The witness improves the constructive lower bounds in the cited tables by one round. The upper bound leaves open how many of rounds seven through eleven can be attained. The bounded literature search found no earlier six-round construction for these exact parameters. Historical priority remains unestablished.
+
+\paragraph*{Research disclosure} DannyExperiments directed the work. AI systems assisted with the construction and finite verification. ChatGPT Astra 6.2 and Codex agents audited the witness, prepared the release and formalized existence. GPT-6.2 Sol compared the literature. Internally reviewed, not peer reviewed.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2 @@
+PASS: 6 rounds; 2160 distinct unordered pairs
+All offset rows reconstruct the corresponding partition.

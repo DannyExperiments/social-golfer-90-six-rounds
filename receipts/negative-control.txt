@@ -1,0 +1,2 @@
+Preserving all round partitions but swapping two players in the final round triggers: Players 3 and 65 meet in 2 rounds
+All sixty printed TeX groups agree, and the fifteen missing residues in the proof agree.
